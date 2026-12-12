@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Биология симпатии — Интерактивный урок</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #FDFBF7;
+    background-image: radial-gradient(#E6DBC6 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    color: #1F2A33;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { display: block; max-width: 100%; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* Навигация */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 0;
+    background: linear-gradient(to bottom, #FDFBF7 78%, rgba(253, 251, 247, 0));
+  }
+  section[id] { scroll-margin-top: 104px; }
+  nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(31, 42, 51, 0.08);
+    border-radius: 999px;
+    padding: 8px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 8px 24px -6px rgba(31, 42, 51, 0.06);
+  }
+  .logo {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    background: #EAF6F0; border: 1px solid rgba(111, 168, 165, 0.35);
+    display: flex; align-items: center; justify-content: center; padding: 6px;
+  }
+  .logo img { width: 100%; height: 100%; object-fit: contain; }
+  .nav-links { display: flex; gap: 6px; font-size: 13.5px; font-weight: 700; color: #33414E; flex-wrap: wrap; justify-content: center; }
+  .nav-links a { padding: 7px 13px; border-radius: 999px; transition: all 0.2s ease; }
+  .nav-links a:hover { background: #EAF6F0; color: #2D4A49; }
+
+  .btn-teal {
+    background: #76B7B5;
+    color: #FFFFFF; font-weight: 800; font-size: 14px;
+    padding: 10px 24px; border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(118, 183, 181, 0.3);
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-teal:hover { background: #64A4A2; transform: translateY(-1px); }
+
+  /* Основной поток */
+  main { padding: 24px 0 120px; display: flex; flex-direction: column; gap: 48px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 16px; align-items: center; }
+  .hero h1 { font-size: 52px; font-weight: 900; line-height: 1.05; color: #1F2A33; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .hero-sub { font-size: 20px; font-weight: 600; color: #33414E; margin-bottom: 24px; max-width: 440px; }
+  .meta-row { display: flex; gap: 20px; margin-bottom: 28px; font-size: 13px; font-weight: 700; color: #33414E; }
+  .meta-item { display: flex; align-items: center; gap: 10px; }
+  .meta-badge {
+    padding: 6px 12px; border-radius: 12px; background: #FFF7DF;
+    border: 1px solid #F3DC99; font-weight: 800; color: #1F2A33; font-size: 12px;
+  }
+  .hero-visual { position: relative; display: flex; justify-content: flex-start; margin-left: -24px; }
+  .hero-main-img { width: 100%; max-width: 490px; height: auto; object-fit: contain; }
+  .hero-sticker { position: absolute; top: 0; left: 8px; width: 68px; transform: rotate(-10deg); }
+  .learn-card {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(31, 42, 51, 0.08);
+    border-radius: 20px; padding: 16px 20px;
+    box-shadow: 0 10px 25px -5px rgba(31, 42, 51, 0.08);
+    font-size: 13.5px;
+  }
+  .learn-card h4 { font-weight: 800; margin-bottom: 6px; color: #1F2A33; }
+  .learn-card li { font-weight: 600; color: #33414E; margin-bottom: 4px; }
+
+  /* Цели и задачи */
+  .section-title { text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #33414E; margin-bottom: 24px; }
+  .goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .goal-card {
+    border-radius: 28px; padding: 28px 20px; text-align: center;
+    border: 1px solid rgba(31, 42, 51, 0.06);
+    box-shadow: 0 8px 20px -6px rgba(31, 42, 51, 0.04);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .goal-mhc { background: #FFF5D6; }
+  .goal-micro { background: #D9EFE6; }
+  .goal-psych { background: #FBE4DC; }
+  .goal-img {
+    height: 140px; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .goal-img img { max-height: 125px; width: auto; object-fit: contain; border-radius: 16px; }
+  .goal-card h3 { font-size: 17px; font-weight: 800; color: #1F2A33; }
+
+  /* Карточки шагов */
+  .step-card {
+    position: relative;
+    border-radius: 32px;
+    padding: 32px;
+    border: 1px solid rgba(31, 42, 51, 0.06);
+    box-shadow: 0 10px 28px -6px rgba(31, 42, 51, 0.05);
+  }
+  .step-split { display: grid; grid-template-columns: 3.8fr 8.2fr; gap: 28px; align-items: start; }
+  .step-info { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+
+  .badge {
+    display: inline-block; align-self: flex-start;
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 6px 15px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .step-card h2 { font-size: 24px; font-weight: 800; line-height: 1.22; margin-bottom: 10px; color: #1F2A33; }
+  .step-desc { font-size: 14px; font-weight: 600; color: #33414E; }
+
+  .step-art { display: flex; align-items: flex-end; gap: 14px; margin-top: 24px; }
+  .step-art img { width: 96px; height: 96px; object-fit: contain; }
+  .step-art img:nth-child(2) { width: 84px; height: 84px; }
+
+  /* Контейнер под готовые iframe */
+  .iframe-wrap {
+    background: #FFFFFF;
+    border-radius: 22px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(31, 42, 51, 0.05);
+  }
+  .iframe-wrap iframe {
+    width: 100%;
+    display: block;
+    border: none;
+  }
+
+  /* Спокойные цвета шагов */
+  .step-1 { background: #EAF6F0; }
+  .step-1 .badge { background: #C4E5D8; color: #244C42; }
+
+  .step-2 { background: #FFF7DF; }
+  .step-2 .badge { background: #F4DF9E; color: #594616; }
+
+  .step-3 { background: #FCE8ED; grid-template-columns: 3.8fr 5.4fr 2.8fr; align-items: center; }
+  .step-3 .badge { background: #F3C4D0; color: #5C2836; }
+  .video-placeholder {
+    background: #1F2A33; color: #FFFFFF; border-radius: 22px;
+    min-height: 220px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; padding: 20px; text-align: center;
+  }
+
+  .step-4 { background: #E5F3FC; }
+  .step-4 .badge { background: #C0DFF5; color: #22445C; }
+
+  /* Шаги 5 и 6 */
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .step-5 { background: #FFF1E0; display: flex; flex-direction: column; justify-content: space-between; }
+  .step-5 .badge { background: #F5D5B0; color: #5C3D1A; }
+
+  .step-6 { background: #EFEBFB; display: flex; flex-direction: column; justify-content: space-between; }
+  .step-6 .badge { background: #D7CDF2; color: #372B59; }
+
+  /* Подвал */
+  footer { clear: both; margin-top: 20px; padding-bottom: 56px; }
+  .footer-inner {
+    background: #FAF3E6; border: 1px solid rgba(31, 42, 51, 0.08); border-radius: 22px; padding: 22px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13.5px; font-weight: 700; color: #33414E; flex-wrap: wrap; gap: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .hero, .goals-grid, .step-split, .step-3, .bottom-grid { grid-template-columns: 1fr; }
+    .hero-visual { margin-left: 0; justify-content: center; }
+    .nav-links { display: none; }
+    .learn-card { position: static; margin-top: 16px; }
+    .hero h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="container"><nav>
+  <a href="#intro" class="logo"><img src="image/gen.png" alt="ДНК"></a>
+  <ul class="nav-links">
+    <li><a href="#step1">Правда или миф</a></li>
+    <li><a href="#step2">Формула запаха</a></li>
+    <li><a href="#step3">Видеолекция</a></li>
+    <li><a href="#step4">Собери цепочку</a></li>
+    <li><a href="#step5">Тестирование</a></li>
+    <li><a href="#step6">Рефлексия</a></li>
+  </ul>
+  <a href="#step1" class="btn-teal">Старт</a>
+</nav></div></header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section id="intro" class="hero">
+    <div>
+      <h1>БИОЛОГИЯ<br>СИМПАТИИ</h1>
+      <p class="hero-sub">Как гены и бактерии создают наш индивидуальный запах</p>
+      <div class="meta-row">
+        <div class="meta-item"><span class="meta-badge">16–20 лет</span><div>10–11 классы<br>и студенты</div></div>
+        <div class="meta-item"><span class="meta-badge">6 этапов</span><div>Интерактивный<br>квест-урок</div></div>
+      </div>
+      <a href="#step1" class="btn-teal" style="padding:14px 30px; font-size:15.5px;">Начать урок →</a>
+    </div>
+    <div class="hero-visual">
+      <img src="image/sticker%20star%20smile.png" alt="" class="hero-sticker">
+      <img src="image/main.png" alt="Биология симпатии" class="hero-main-img">
+      <div class="learn-card">
+        <h4>Чему ты научишься:</h4>
+        <ul>
+          <li>• Роль иммунитета (MHC)</li>
+          <li>• Бактерии-повара</li>
+          <li>• Секреты симпатии</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕЛИ И ЗАДАЧИ УРОКА -->
+  <section>
+    <h2 class="section-title">ЦЕЛИ И ЗАДАЧИ УРОКА</h2>
+    <div class="goals-grid">
+      <div class="goal-card goal-mhc">
+        <div class="goal-img"><img src="image/key.png" alt="Роль иммунитета"></div>
+        <h3>Роль иммунитета (MHC)</h3>
+      </div>
+      <div class="goal-card goal-micro">
+        <div class="goal-img"><img src="image/microbe.png" alt="Микробиом кожи"></div>
+        <h3>Микробиом кожи</h3>
+      </div>
+      <div class="goal-card goal-psych">
+        <div class="goal-img"><img src="image/nose.png" alt="Психология симпатии"></div>
+        <h3>Психология симпатии</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАГ 1: ПРАВДА ИЛИ МИФ -->
+  <section id="step1" class="step-card step-split step-1">
+    <div class="step-info">
+      <div>
+        <span class="badge">ШАГ 1: ПРАВДА ИЛИ МИФ</span>
+        <h2>Интерактивная разминка:<br>что ты знаешь о запахе?</h2>
+        <p class="step-desc">Пройди короткую разминку перед началом урока.</p>
+      </div>
+      <div class="step-art">
+        <img src="image/sticker%20drop.png" alt="">
+        <img src="image/sticker%20molecule%20question.png" alt="">
+      </div>
+    </div>
+    <div class="iframe-wrap">
+      <iframe id="frame-step1" width="970" height="406" frameborder="0" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Правда или миф: что ты знаешь о запахе человека?"></iframe>
+    </div>
+  </section>
+
+  <!-- ШАГ 2: ФОРМУЛА ЗАПАХА -->
+  <section id="step2" class="step-card step-split step-2">
+    <div class="step-info">
+      <div>
+        <span class="badge">ШАГ 2: ФОРМУЛА ЗАПАХА</span>
+        <h2>Интерактивная схема:<br>Как рождается запах</h2>
+        <p class="step-desc">Нажимай на активные точки на схеме кожи, чтобы узнать, как формируется аромат.</p>
+      </div>
+      <div class="step-art">
+        <img src="image/sticker%20steam.png" alt="">
+        <img src="image/sticker%20microbe.png" alt="">
+      </div>
+    </div>
+    <div class="iframe-wrap">
+      <iframe id="frame-step2" width="970" height="566" frameborder="0" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Формула запаха"></iframe>
+    </div>
+  </section>
+
+  <!-- ШАГ 3: ВИДЕОЛЕКЦИЯ -->
+  <section id="step3" class="step-card step-split step-3">
+    <div class="step-info">
+      <div>
+        <span class="badge">ШАГ 3: ВИДЕОЛЕКЦИЯ</span>
+        <h2>Видеолекция:<br>Генетический паспорт и иммунитет</h2>
+      </div>
+      <div class="step-art">
+        <img src="image/sticker%20brain.png" alt="" style="width:105px; height:105px;">
+      </div>
+    </div>
+    <div class="video-placeholder">
+      <!-- ВСТАВЬТЕ СЮДА IFRAME ВИДЕОПЛЕЕРА -->
+          <div class="iframe-wrap" style="background:#1F2A33;">
+      <video controls preload="metadata" style="width:100%; display:block; border-radius:22px;">
+        <source src="image/biology.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение видео.
+      </video>
+    </div>
+
+    </div>
+    <div style="font-size:14.5px; font-weight:700; color:#1F2A33; display:flex; flex-direction:column; gap:12px; justify-content:center;">
+      <div><span style="color:#D87C94;">•</span> Как работает MHC</div>
+      <div><span style="color:#CFA04B;">•</span> Зачем нам чужие гены</div>
+    </div>
+  </section>
+
+  <!-- ШАГ 4: СОБЕРИ ЦЕПОЧКУ -->
+  <section id="step4" class="step-card step-split step-4">
+    <div class="step-info">
+      <div>
+        <span class="badge">ШАГ 4: СОБЕРИ ЦЕПОЧКУ</span>
+        <h2>Тренажёр:<br>Собери цепочку</h2>
+        <p class="step-desc">Расставь этапы формирования запаха и реакции мозга в правильной последовательности.</p>
+      </div>
+      <div class="step-art">
+        <img src="image/sticker%20puzzle.png" alt="" style="width:105px; height:105px;">
+      </div>
+    </div>
+    <div class="iframe-wrap">
+      <iframe id="frame-step4" width="970" height="781" frameborder="0" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Собери цепочку"></iframe>
+    </div>
+  </section>
+
+  <!-- ШАГИ 5 И 6 -->
+  <div class="bottom-grid">
+    <section id="step5" class="step-card step-5">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="badge">ШАГ 5: ТЕСТИРОВАНИЕ</span>
+          <h2>Мини-тест: Проверь себя</h2>
+          <p class="step-desc">Закрепи знания и получи значок эксперта по биологии симпатии.</p>
+        </div>
+        <img src="image/sticker%20cup.png" alt="Кубок" style="width:82px; height:82px; object-fit:contain; flex-shrink:0;">
+      </div>
+      <div class="iframe-wrap">
+        <iframe id="frame-step5" width="100%" height="500" frameborder="0" allowfullscreen="allowfullscreen" allow="fullscreen" title="Мини-тест: Проверь себя"></iframe>
+      </div>
+    </section>
+
+    <section id="step6" class="step-card step-6">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="badge">ШАГ 6: РЕФЛЕКСИЯ</span>
+          <h2>Итоги урока: Чемодан, корзина, вопрос</h2>
+          <p class="step-desc">Поделись впечатлениями и вопросами на общей доске.</p>
+        </div>
+        <img src="image/sticker%20magnifier.png" alt="" style="width:76px; height:76px; object-fit:contain; flex-shrink:0;">
+      </div>
+      <div class="iframe-wrap">
+        <iframe id="frame-step6" width="100%" height="500" frameborder="0" allowfullscreen="allowfullscreen" allow="fullscreen; clipboard-read; clipboard-write" title="Итоги урока: Чемодан, корзина, вопрос"></iframe>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span>Проект по биологии • Создано с любовью к науке</span>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="#step1">Правда или миф</a>
+        <a href="#step2">Формула запаха</a>
+        <a href="#step3">Видеолекция</a>
+        <a href="#step4">Собери цепочку</a>
+        <a href="#step5">Тестирование</a>
+        <a href="#step6">Рефлексия</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const udobaBase = ['https:/', 'udoba.org', 'h5p', 'embed'].join('/');
+  document.getElementById('frame-step1').src = udobaBase + '/356128';
+  document.getElementById('frame-step2').src = udobaBase + '/356138';
+  document.getElementById('frame-step4').src = udobaBase + '/356166';
+  document.getElementById('frame-step5').src = ['https:/', 'play.myquiz.ru', 'p', '01120667'].join('/');
+  document.getElementById('frame-step6').src = ['https:/', 'app.holst.so', 'board', 'db9e1289-f119-4e44-83b7-47f0472f9e5f'].join('/');
+
+  const resizer = document.createElement('script');
+  resizer.src = ['https:/', 'udoba.org', 'sites', 'all', 'modules', 'h5p', 'library', 'js', 'h5p-resizer.js'].join('/');
+  resizer.charset = 'UTF-8';
+  document.body.appendChild(resizer);
+</script>
+</body>
+</html>
