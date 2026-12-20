@@ -70,73 +70,69 @@
   .meta-item { display: flex; align-items: center; gap: 12px; }
   .meta-sticker { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
 
-  .btn-hero {
-    padding: 18px 42px !important;
-    font-size: 18.5px !important;
-    box-shadow: 0 8px 20px rgba(147, 197, 195, 0.45);
-  }
+  .btn-hero { padding: 18px 42px !important; font-size: 18.5px !important; box-shadow: 0 8px 20px rgba(147, 197, 195, 0.45); }
 
-  .hero-visual { position: relative; display: flex; justify-content: flex-start; margin-left: -48px; padding-bottom: 42px; }
+  .hero-visual { position: relative; display: flex; justify-content: flex-start; margin-left: -48px; padding-bottom: 48px; }
   .hero-main-img { width: 100%; max-width: 540px; height: auto; object-fit: contain; }
   .hero-sticker { position: absolute; top: 4px; left: 16px; width: 70px; transform: rotate(-10deg); }
 
   .learn-card {
-    position: absolute; bottom: -14px; right: 0; min-width: 330px;
+    position: absolute; bottom: -16px; right: 0; max-width: 390px;
     background: rgba(244, 250, 247, 0.96); backdrop-filter: blur(8px);
     border: 1px solid rgba(147, 197, 195, 0.45); border-radius: 24px;
-    padding: 22px 30px; box-shadow: 0 10px 26px -6px rgba(31,42,51,0.07);
-    font-size: 16px; z-index: 4;
+    padding: 20px 26px; box-shadow: 0 10px 26px -6px rgba(31,42,51,0.07);
+    font-size: 15px; z-index: 4;
   }
-  .learn-card h4 { font-weight: 900; font-size: 17.5px; margin-bottom: 8px; color: #1F2A33; }
-  .learn-card li { font-weight: 700; color: #33414E; margin-bottom: 5px; }
+  .learn-card h4 { font-weight: 900; font-size: 17px; margin-bottom: 8px; color: #1F2A33; }
+  .learn-card li { font-weight: 700; color: #33414E; margin-bottom: 5px; line-height: 1.35; }
 
   .section-title { text-align: center; font-size: 18px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: #33414E; margin-bottom: 32px; }
-  .goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding: 10px 8px; }
+  .goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding: 10px 8px; align-items: stretch; }
   .goal-card {
-    position: relative; border-radius: 26px; padding: 30px 24px; text-align: center;
+    position: relative; border-radius: 26px; padding: 30px 26px; text-align: center;
     border: 1.5px solid rgba(31, 42, 51, 0.14);
     box-shadow: 0 10px 24px -6px rgba(31, 42, 51, 0.06);
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    transition: transform 0.25s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 265px; cursor: default;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .goal-card::before,
-  .goal-card::after {
+  .goal-card::before, .goal-card::after {
     content: ""; position: absolute; inset: 0; border-radius: 26px;
-    border: 1.5px solid rgba(31, 42, 51, 0.14); pointer-events: none;
-    transition: transform 0.25s ease;
+    border: 1.5px solid rgba(31, 42, 51, 0.14); pointer-events: none; transition: transform 0.25s ease;
   }
   .goal-card::before { z-index: -1; }
   .goal-card::after { z-index: -2; }
 
-  .goal-mhc { background: #E4F1FC; transform: rotate(-2.2deg); }
-  .goal-mhc::before { background: #D2E7F9; transform: rotate(3.2deg) translate(3px, 4px); }
-  .goal-mhc::after { background: #BFE0F7; transform: rotate(-2.5deg) translate(-3px, 7px); }
+  .goal-micro { background: #D8F2E8; transform: rotate(-2deg); }
+  .goal-micro::before { background: #C2E8DA; transform: rotate(3deg) translate(3px, 4px); }
+  .goal-micro::after { background: #ADE0CE; transform: rotate(-2.4deg) translate(-3px, 7px); }
 
-  .goal-micro { background: #D8F2E8; transform: rotate(0.6deg); }
-  .goal-micro::before { background: #C2E8DA; transform: rotate(-2.8deg) translate(-2px, 4px); }
-  .goal-micro::after { background: #ADE0CE; transform: rotate(2.4deg) translate(3px, 7px); }
+  .goal-mhc { background: #E4F1FC; transform: rotate(0.5deg); }
+  .goal-mhc::before { background: #D2E7F9; transform: rotate(-2.8deg) translate(-2px, 4px); }
+  .goal-mhc::after { background: #BFE0F7; transform: rotate(2.4deg) translate(3px, 7px); }
 
-  .goal-psych { background: #FCE4DC; transform: rotate(2.2deg); }
-  .goal-psych::before { background: #F9D2C5; transform: rotate(-3.2deg) translate(-3px, 4px); }
-  .goal-psych::after { background: #F5C0AF; transform: rotate(2.5deg) translate(3px, 7px); }
+  .goal-psych { background: #FCE4DC; transform: rotate(2deg); }
+  .goal-psych::before { background: #F9D2C5; transform: rotate(-3deg) translate(-3px, 4px); }
+  .goal-psych::after { background: #F5C0AF; transform: rotate(2.4deg) translate(3px, 7px); }
 
-  .goal-card:hover { transform: rotate(0deg) translateY(-4px); }
+  .goal-card:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 0 16px 32px -6px rgba(31, 42, 51, 0.1); }
+  .goal-img { height: 135px; width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; transition: all 0.25s ease; }
+  .goal-img img { max-height: 125px; width: auto; object-fit: contain; border-radius: 16px; }
+  .goal-card h3 { font-size: 20px; font-weight: 900; color: #1F2A33; line-height: 1.25; }
 
-  .goal-img { height: 145px; width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-  .goal-img img { max-height: 130px; width: auto; object-fit: contain; border-radius: 16px; }
-  .goal-card h3 { font-size: 20px; font-weight: 800; color: #1F2A33; }
-
-  .step-card {
-    position: relative; border-radius: 34px; padding: 42px 46px;
-    border: 1px solid rgba(31,42,51,0.07); box-shadow: 0 10px 28px -6px rgba(31,42,51,0.05);
+  .goal-desc {
+    max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+    font-size: 15px; font-weight: 700; color: #33414E; line-height: 1.45;
+    transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
   }
+  .goal-card:hover .goal-desc { max-height: 150px; opacity: 1; margin-top: 12px; }
+  .goal-card:hover .goal-img { height: 95px; margin-bottom: 10px; }
+  .goal-card:hover .goal-img img { max-height: 90px; }
+
+  .step-card { position: relative; border-radius: 34px; padding: 42px 46px; border: 1px solid rgba(31,42,51,0.07); box-shadow: 0 10px 28px -6px rgba(31,42,51,0.05); }
   .step-split { display: grid; grid-template-columns: 3.5fr 8.5fr; gap: 34px; align-items: center; }
   .step-info { display: flex; flex-direction: column; justify-content: center; }
-  .badge {
-    display: inline-block; align-self: flex-start;
-    font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
-    padding: 7px 17px; border-radius: 999px; margin-bottom: 16px;
-  }
+  .badge { display: inline-block; align-self: flex-start; font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 7px 17px; border-radius: 999px; margin-bottom: 16px; }
   .step-card h2 { font-size: 28px; font-weight: 900; line-height: 1.22; margin-bottom: 12px; color: #1F2A33; }
   .step-desc { font-size: 16.5px; font-weight: 600; color: #33414E; line-height: 1.48; }
 
@@ -165,30 +161,45 @@
   .step-6 .badge { background: #D7CDF2; color: #372B59; }
 
   footer { clear: both; margin-top: 20px; padding-bottom: 56px; position: relative; z-index: 2; }
-  .footer-inner {
-    background: #F4ECE0; border: 1px solid rgba(31,42,51,0.08); border-radius: 22px; padding: 24px 32px;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 15px; font-weight: 700; color: #33414E; flex-wrap: wrap; gap: 16px;
-  }
+  .footer-inner { background: #F4ECE0; border: 1px solid rgba(31,42,51,0.08); border-radius: 22px; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; color: #33414E; flex-wrap: wrap; gap: 16px; }
   .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-
-  @media (max-width: 1360px) { .flow-arrow-left, .flow-arrow-right { display: none; } }
+  @media (max-width: 1360px) {
+    .flow-arrow-left, .flow-arrow-right { display: none; }
+  }
   @media (max-width: 960px) {
     .hero, .goals-grid, .step-split, .step-3, .bottom-grid { grid-template-columns: 1fr; }
     .hero-visual { margin-left: 0; justify-content: center; padding-bottom: 0; flex-direction: column; align-items: center; }
-    .learn-card { position: static; margin-top: 16px; min-width: auto; width: 100%; }
+    .learn-card { position: static; margin-top: 16px; max-width: 100%; width: 100%; }
+    .goal-desc { max-height: none; opacity: 1; margin-top: 12px; }
     .nav-links { display: none; }
     .hero h1 { font-size: 44px; }
   }
+   .step-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .btn-expand {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(31, 42, 51, 0.14);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1F2A33;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .btn-expand:hover { background: #FFFFFF; transform: translateY(-1px); }
+  .step-card.is-expanded { grid-column: 1 / -1; }
+  .step-card.is-expanded iframe { height: 780px !important; }
 </style>
+
 <body>
 
   <div class="bg-decor" aria-hidden="true">
     <svg style="top:4%; left:-30px; width:180px;" viewBox="0 0 120 220" fill="none">
       <path d="M20 10 C90 40, 90 90, 20 120 C-30 145, 90 180, 30 210" stroke="#E47A63" stroke-width="10" stroke-linecap="round"/>
       <path d="M80 10 C10 40, 10 90, 80 120 C130 145, 10 180, 70 210" stroke="#93C5C3" stroke-width="10" stroke-linecap="round"/>
-      <circle cx="95" cy="55" r="8" fill="#F7C948"/>
-      <circle cx="18" cy="165" r="6" fill="#93C5C3"/>
+      <circle cx="95" cy="55" r="8" fill="#F7C948"/><circle cx="18" cy="165" r="6" fill="#93C5C3"/>
     </svg>
     <svg style="top:12%; right:2%; width:130px;" viewBox="0 0 120 120" fill="none">
       <path d="M60 15 L68 42 L95 50 L68 58 L60 85 L52 58 L25 50 L52 42 Z" fill="#F7C948"/>
@@ -201,22 +212,18 @@
     </svg>
   </div>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#intro" class="logo"><img src="image/gen.png" alt="ДНК"></a>
-        <ul class="nav-links">
-          <li><a href="#step1">Правда или миф</a></li>
-          <li><a href="#step2">Формула запаха</a></li>
-          <li><a href="#step3">Видеолекция</a></li>
-          <li><a href="#step4">Собери цепочку</a></li>
-          <li><a href="#step5">Тестирование</a></li>
-          <li><a href="#step6">Рефлексия</a></li>
-        </ul>
-        <a href="#step1" class="btn-teal">Старт</a>
-      </nav>
-    </div>
-  </header>
+  <header><div class="container"><nav>
+    <a href="#intro" class="logo"><img src="image/gen.png" alt="ДНК"></a>
+    <ul class="nav-links">
+      <li><a href="#step1">Правда или миф</a></li>
+      <li><a href="#step2">Формула запаха</a></li>
+      <li><a href="#step3">Видеолекция</a></li>
+      <li><a href="#step4">Собери цепочку</a></li>
+      <li><a href="#step5">Тестирование</a></li>
+      <li><a href="#step6">Рефлексия</a></li>
+    </ul>
+    <a href="#step1" class="btn-teal">Старт</a>
+  </nav></div></header>
 
   <main class="container">
     <section id="intro" class="hero">
@@ -239,30 +246,33 @@
         <img src="image/sticker%20star%20smile.png" alt="" class="hero-sticker">
         <img src="image/main.png" alt="Биология симпатии" class="hero-main-img">
         <div class="learn-card">
-          <h4>Чему ты научишься:</h4>
+          <h4>Загадка первого впечатления:</h4>
           <ul>
-            <li>• Роль иммунитета (MHC)</li>
-            <li>• Бактерии-повара</li>
-            <li>• Секреты симпатии</li>
+            <li>• Почему свежий пот почти не пахнет?</li>
+            <li>• При чём тут хлопковые футболки и гены?</li>
+            <li>• Как отличить «химию» от резких духов?</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section>
-      <h2 class="section-title">ЦЕЛИ И ЗАДАЧИ УРОКА</h2>
+      <h2 class="section-title">ЧЕМУ ТЫ НАУЧИШЬСЯ НА УРОКЕ</h2>
       <div class="goals-grid">
-        <div class="goal-card goal-mhc">
-          <div class="goal-img"><img src="image/key.png" alt="Роль иммунитета"></div>
-          <h3>Роль иммунитета (MHC)</h3>
-        </div>
         <div class="goal-card goal-micro">
           <div class="goal-img"><img src="image/microbe.png" alt="Микробиом кожи"></div>
-          <h3>Микробиом кожи</h3>
+          <h3>Объяснять, как появляется запах тела</h3>
+          <p class="goal-desc">Разберёшься, почему сам пот не пахнет и как полезные бактерии кожи создают наш уникальный «обонятельный паспорт».</p>
+        </div>
+        <div class="goal-card goal-mhc">
+          <div class="goal-img"><img src="image/key.png" alt="Гены иммунитета ГКГС"></div>
+          <h3>Понимать, как гены влияют на симпатию</h3>
+          <p class="goal-desc">Узнаешь, как работают гены иммунитета (ГКГС) и почему нам нравятся запахи людей с другим набором защиты.</p>
         </div>
         <div class="goal-card goal-psych">
           <div class="goal-img"><img src="image/nose.png" alt="Психология симпатии"></div>
-          <h3>Психология симпатии</h3>
+          <h3>Отличать биологию от привычек</h3>
+          <p class="goal-desc">Научишься разделять природную реакцию мозга на запах и временное влияние парфюма, ухода или острой еды.</p>
         </div>
       </div>
     </section>
@@ -311,7 +321,7 @@
         </video>
       </div>
       <div class="step-3-points">
-        <div><span style="color:#D87C94;">•</span> Как работает MHC</div>
+        <div><span style="color:#D87C94;">•</span> Как работает ГКГС</div>
         <div><span style="color:#CFA04B;">•</span> Зачем нам чужие гены</div>
       </div>
       <svg class="flow-arrow-left" viewBox="0 0 70 130" fill="none">
@@ -339,12 +349,15 @@
       </svg>
     </section>
 
-    <div class="bottom-grid">
+        <div class="bottom-grid">
       <section id="step5" class="step-card step-5">
-        <div style="margin-bottom:16px;">
-          <span class="badge">ШАГ 5: ТЕСТИРОВАНИЕ</span>
-          <h2>Мини-тест: Проверь себя</h2>
-          <p class="step-desc">Закрепи знания и получи значок эксперта по биологии симпатии.</p>
+        <div class="step-head-row">
+          <div>
+            <span class="badge">ШАГ 5: ТЕСТИРОВАНИЕ</span>
+            <h2>Мини-тест: Проверь себя</h2>
+            <p class="step-desc">Закрепи знания и получи значок эксперта по биологии симпатии.</p>
+          </div>
+          <button type="button" class="btn-expand" onclick="toggleFrame('step5', this)">Развернуть ⤢</button>
         </div>
         <div class="iframe-wrap">
           <iframe id="frame-step5" width="100%" height="500" frameborder="0" allowfullscreen="allowfullscreen" allow="fullscreen" title="Мини-тест"></iframe>
@@ -352,47 +365,68 @@
       </section>
 
       <section id="step6" class="step-card step-6">
-        <div style="margin-bottom:16px;">
-          <span class="badge">ШАГ 6: РЕФЛЕКСИЯ</span>
-          <h2>Итоги урока: Чемодан, корзина, вопрос</h2>
-          <p class="step-desc">Поделись впечатлениями и вопросами на общей доске.</p>
+        <div class="step-head-row">
+          <div>
+            <span class="badge">ШАГ 6: РЕФЛЕКСИЯ</span>
+            <h2>Итоги урока: Чемодан, корзина, вопрос</h2>
+            <p class="step-desc">Поделись впечатлениями и вопросами на общей доске.</p>
+          </div>
+          <button type="button" class="btn-expand" onclick="toggleFrame('step6', this)">Развернуть ⤢</button>
         </div>
         <div class="iframe-wrap">
           <iframe id="frame-step6" width="100%" height="500" frameborder="0" allowfullscreen="allowfullscreen" allow="fullscreen; clipboard-read; clipboard-write" title="Итоги урока"></iframe>
         </div>
       </section>
     </div>
+
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span>Проект по биологии • Создано с любовью к науке</span>
-        <div class="footer-links">
-          <a href="#step1">Правда или миф</a>
-          <a href="#step2">Формула запаха</a>
-          <a href="#step3">Видеолекция</a>
-          <a href="#step4">Собери цепочку</a>
-          <a href="#step5">Тестирование</a>
-          <a href="#step6">Рефлексия</a>
-        </div>
-      </div>
+  <footer><div class="container"><div class="footer-inner">
+    <span>Создано с любовью к науке</span>
+    <div class="footer-links">
+      <a href="#step1">Правда или миф</a>
+      <a href="#step2">Формула запаха</a>
+      <a href="#step3">Видеолекция</a>
+      <a href="#step4">Собери цепочку</a>
+      <a href="#step5">Тестирование</a>
+      <a href="#step6">Рефлексия</a>
     </div>
-  </footer>
-
+  </div></div></footer>
 </body>
+
 <script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  if (window.location.hash) {
+    history.replaceState(null, null, window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+
   const udobaBase = ['https:/', 'udoba.org', 'h5p', 'embed'].join('/');
   document.getElementById('frame-step1').src = udobaBase + '/356128';
   document.getElementById('frame-step2').src = udobaBase + '/356138';
   document.getElementById('frame-step4').src = udobaBase + '/356166';
-  document.getElementById('frame-step5').src = ['https:/', 'play.myquiz.ru', 'p', '01120667'].join('/');
-  document.getElementById('frame-step6').src = ['https:/', 'app.holst.so', 'board', 'db9e1289-f119-4e44-83b7-47f0472f9e5f'].join('/');
+
+  const f5 = document.getElementById('frame-step5');
+  const f6 = document.getElementById('frame-step6');
+  f5.setAttribute('loading', 'lazy');
+  f6.setAttribute('loading', 'lazy');
+  f5.src = ['https:/', 'play.myquiz.ru', 'p', '01120667'].join('/');
+  f6.src = ['https:/', 'app.holst.so', 'board', 'db9e1289-f119-4e44-83b7-47f0472f9e5f'].join('/');
 
   const resizer = document.createElement('script');
   resizer.src = ['https:/', 'udoba.org', 'sites', 'all', 'modules', 'h5p', 'library', 'js', 'h5p-resizer.js'].join('/');
   resizer.charset = 'UTF-8';
   document.body.appendChild(resizer);
+
+  let lockTop = true;
+  const keepTop = () => { if (lockTop) window.scrollTo(0, 0); };
+  window.addEventListener('scroll', keepTop);
+  setTimeout(() => {
+    lockTop = false;
+    window.removeEventListener('scroll', keepTop);
+  }, 2500);
 
   setInterval(() => {
     const f4 = document.getElementById('frame-step4');
@@ -400,6 +434,17 @@
       f4.style.height = '470px';
     }
   }, 500);
+
+    function toggleFrame(stepId, btn) {
+    const card = document.getElementById(stepId);
+    const expanded = card.classList.toggle('is-expanded');
+    btn.textContent = expanded ? 'Свернуть ⤡' : 'Развернуть ⤢';
+    if (expanded) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
 </script>
+
 </html>
 
