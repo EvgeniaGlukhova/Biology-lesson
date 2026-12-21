@@ -175,22 +175,71 @@
     .hero h1 { font-size: 44px; }
   }
    .step-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
-  .btn-expand {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(31, 42, 51, 0.14);
+    .btn-expand {
+    border: none;
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 8px 16px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
-    color: #1F2A33;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.2s ease, transform 0.15s ease;
+    transition: filter 0.2s ease, transform 0.15s ease;
   }
+  .btn-expand:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+  .step-5 .btn-expand {
+    background: #F5D5B0;
+    color: #5C3D1A;
+  }
+
+  .step-6 .btn-expand {
+    background: #D7CDF2;
+    color: #372B59;
+  }
+
   .btn-expand:hover { background: #FFFFFF; transform: translateY(-1px); }
   .step-card.is-expanded { grid-column: 1 / -1; }
   .step-card.is-expanded iframe { height: 780px !important; }
+
+    /* Растягиваем конспект на всю ширину карточки Шага 3 */
+  .lecture-fallback {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(216, 124, 148, 0.35);
+    border-radius: 20px;
+    padding: 16px 24px;
+    transition: background 0.2s ease;
+  }
+  .lecture-fallback[open] {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .lecture-fallback summary {
+    font-size: 16px;
+    font-weight: 800;
+    color: #5C2836;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lecture-fallback summary::-webkit-details-marker { display: none; }
+  .lecture-fallback summary::after {
+    content: "Открыть текст ↓";
+    font-size: 13.5px;
+    background: #F3C4D0;
+    padding: 6px 16px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .lecture-fallback[open] summary::after {
+    content: "Свернуть ↑";
+  }
+
 </style>
 
 <body>
@@ -324,6 +373,13 @@
         <div><span style="color:#D87C94;">•</span> Как работает ГКГС</div>
         <div><span style="color:#CFA04B;">•</span> Зачем нам чужие гены</div>
       </div>
+            <details class="lecture-fallback">
+        <summary>Не загружается видео или удобнее читать? Открой конспект лекции с иллюстрациями</summary>
+        <div id="lecture-box" style="margin-top: 16px; padding: 22px 26px; background: #FFF9FA; border-radius: 16px; border: 1px solid rgba(216, 124, 148, 0.25); max-height: 680px; overflow-y: auto;">
+          Загрузка конспекта...
+        </div>
+      </details>
+
       <svg class="flow-arrow-left" viewBox="0 0 70 130" fill="none">
         <circle cx="52" cy="14" r="5.5" fill="#E5AEBC" stroke="#FFFFFF" stroke-width="2"/>
         <path d="M47 16 C12 32, 12 96, 46 112" stroke="#C793A1" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
@@ -420,13 +476,23 @@
   resizer.charset = 'UTF-8';
   document.body.appendChild(resizer);
 
+    fetch('lecture.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('lecture-box').innerHTML = html;
+    })
+    .catch(() => {
+      document.getElementById('lecture-box').textContent = 'Не удалось загрузить конспект lecture.html.';
+    });
+
+
   let lockTop = true;
   const keepTop = () => { if (lockTop) window.scrollTo(0, 0); };
   window.addEventListener('scroll', keepTop);
   setTimeout(() => {
     lockTop = false;
     window.removeEventListener('scroll', keepTop);
-  }, 2500);
+  }, 2000);
 
   setInterval(() => {
     const f4 = document.getElementById('frame-step4');
